@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Test Gap",
+    "description": "Find changed functions that have no tests, generate skeleton tests into tests/generated/ and run only those. No config, no API key, offline."
+  }
+}

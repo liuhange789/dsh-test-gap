@@ -1,0 +1,19 @@
+{
+  "name": "dsh-test-gap",
+  "displayName": { "en": "Test Gap", "zh": "测试补漏" },
+  "tagline": {
+    "en": "Find changed functions with no tests, scaffold them, run only what was generated.",
+    "zh": "找出改动过却没有测试的函数，生成骨架测试并只跑这些测试"
+  },
+  "description": {
+    "en": "Compare against a base ref to find changed functions, check whether tests already mention them (or coverage output covers them), generate skeleton tests into tests/generated/ without touching source, and run only the generated tests. Supports node:test, vitest and jest. No config, no API key.",
+    "zh": "对比 base 找出改动函数，判断是否已有测试（测试文件提及或覆盖率文件覆盖），把骨架测试写到 tests/generated/ 不改源码，只运行生成的测试；支持 node:test / vitest / jest。零配置、零密钥。"
+  },
+  "tags": ["dsh", "testing", "test-coverage", "node-test", "vitest", "jest"],
+  "tools": ["test_gap_scan", "test_gap_generate", "test_gap_run"],
+  "commands": ["test-gap"],
+  "install": "dsh plugin --profile web add dsh-test-gap",
+  "compat": { "dsh": ">=0.2.2-rc.5 <0.3.0", "node": ">=20", "l5": true },
+  "license": "MIT",
+  "price": 0
+}
