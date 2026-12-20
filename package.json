@@ -1,8 +1,8 @@
 {
   "name": "dsh-test-gap",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Find changed functions that have no tests, generate skeleton tests into tests/generated/ and run only those. No config, no API key, offline.",
-  "keywords": ["dsh", "dsh-plugin", "testing", "test-coverage", "node-test", "vitest", "jest", "developer-tools"],
+  "keywords": ["dsh", "dsh-plugin", "testing", "test-coverage", "node-test", "vitest", "jest", "developer-tools","测试补齐","单元测试","测试覆盖"],
   "author": "liuhange",
   "license": "MIT",
   "type": "module",
