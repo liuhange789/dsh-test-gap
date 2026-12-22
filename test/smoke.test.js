@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdtemp, rm, writeFile, readFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, rm, writeFile, readFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -30,10 +30,7 @@ async function fixture() {
   git(dir, 'config', 'user.name', 'Test')
   git(dir, 'config', 'commit.gpgsign', 'false')
   await writeFile(path.join(dir, 'package.json'), JSON.stringify({ name: 'fx', version: '1.0.0', type: 'module' }))
-  await writeFile(path.join(dir, 'src', 'calc.js').replace('src/calc.js', 'calc.js'), 'export function add(a, b) {\n  return a + b\n}\nexport function mul(a, b) {\n  return a * b\n}\n').catch(async () => {
-    await import('node:fs/promises').then((fs) => fs.mkdir(path.join(dir, 'src'), { recursive: true }))
-    await writeFile(path.join(dir, 'src', 'calc.js'), 'export function add(a, b) {\n  return a + b\n}\nexport function mul(a, b) {\n  return a * b\n}\n')
-  })
+  await mkdir(path.join(dir, 'src'), { recursive: true })
   await writeFile(path.join(dir, 'calc.test.js'), "import test from 'node:test'\nimport assert from 'node:assert/strict'\nimport { add } from './src/calc.js'\ntest('add', () => assert.equal(add(1, 2), 3))\n")
   await writeFile(path.join(dir, 'src', 'calc.js'), 'export function add(a, b) {\n  return a + b\n}\nexport function mul(a, b) {\n  return a * b\n}\n')
   git(dir, 'add', '-A')
